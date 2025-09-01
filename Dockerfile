@@ -1,4 +1,4 @@
-# Dockerfile  (dev)
+# Dockerfile (dev) - Vite
 FROM node:20-alpine
 WORKDIR /app
 
@@ -6,7 +6,11 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . .
-EXPOSE 3000
 
-# run Vite dev server
+# Default port (can be overridden)
+ENV PORT=3000
+
+EXPOSE $PORT
+
+# Run Vite dev server
 CMD ["npm", "start"]
